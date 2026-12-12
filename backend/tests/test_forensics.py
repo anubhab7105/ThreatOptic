@@ -316,7 +316,6 @@ def test_attacker_cannot_forge_trusted_authserv_id_by_prepending(monkeypatch):
     attacker prepending `Authentication-Results: mx.ours.test; spf=pass`
     therefore gets ignored rather than believed.
     """
-    import app.modules.forensics.auth_validator as av
     monkeypatch.setenv("TRUSTED_RELAY_HOSTS", "mx.ours.test")
 
     from app.modules.forensics.auth_validator import _upstream_trusted
