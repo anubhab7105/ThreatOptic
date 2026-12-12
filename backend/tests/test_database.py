@@ -1,6 +1,4 @@
 """P1 database.py: fresh engine rebuild, rollback, pragmas, no silent fallback."""
-import os
-
 
 def test_rebuild_engine_picks_up_fresh_settings(monkeypatch, tmp_path):
     """P1: post-import env changes must not stay frozen in the engine."""
@@ -44,7 +42,6 @@ def test_get_db_rolls_back_on_exception():
 
 def test_sqlite_pragmas_and_fk_enforcement(tmp_path, monkeypatch):
     """P1: WAL + busy timeout + foreign keys ON; cascades actually work."""
-    import sqlite3
     from sqlalchemy import text
     import app.database as dbmod
 
