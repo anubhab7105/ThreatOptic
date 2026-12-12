@@ -1,5 +1,4 @@
 """Phase 3 tests: Celery optional path, shared cache, WebSocket alerts."""
-import uuid
 
 from fastapi.testclient import TestClient
 from helpers import login

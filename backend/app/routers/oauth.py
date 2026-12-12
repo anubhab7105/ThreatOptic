@@ -425,7 +425,6 @@ async def sync_now(
     user: models.User = Depends(require_roles(*READ_WRITE)),
     db: Session = Depends(get_db),
 ):
-    from ..services.mailbox_poll import poll_all_mailboxes
     result = await poll_all_mailboxes(
         max_results=payload.max_results,
         provider=_provider_or_400(payload.provider) if payload.provider else None,

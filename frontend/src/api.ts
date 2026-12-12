@@ -19,8 +19,9 @@ async function authHeaders(extra: Record<string, string> = {}): Promise<Record<s
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
-    super(message);
+  constructor(status: number, message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = 'ApiError';
     this.status = status;
   }
 }
@@ -49,8 +50,12 @@ export function assertIdpUrl(url: unknown, provider: string): string {
   let parsed: URL;
   try {
     parsed = new URL(raw);
-  } catch {
-    throw new ApiError(0, `Refusing to redirect: the API returned an unusable ${provider} authorization URL.`);
+  } catch (error) {
+    throw new ApiError(
+      0,
+      `Refusing to redirect: the API returned an unusable ${provider} authorization URL.`,
+      { cause: error }
+    );
   }
   const allowed = IDP_ORIGINS[provider] ?? [];
   if (parsed.protocol !== 'https:' || !allowed.includes(parsed.origin)) {
@@ -76,8 +81,8 @@ async function handle(r: Response) {
   }
   try {
     return await r.json();
-  } catch {
-    throw new ApiError(r.status, 'Invalid JSON response from server');
+  } catch (error) {
+    throw new ApiError(r.status, 'Invalid JSON response from server', { cause: error });
   }
 }
 
@@ -146,7 +151,7 @@ async function request(path: string, init: RequestInit, opts: { auth?: boolean }
     // console says only "Failed to fetch", which conflates two causes the
     // user must distinguish, so name the branch they are actually in.
     if (e instanceof TypeError) {
-      throw new ApiError(0, networkFailureMessage(path));
+      throw new ApiError(0, networkFailureMessage(path), { cause: e });
     }
     throw e;
   }

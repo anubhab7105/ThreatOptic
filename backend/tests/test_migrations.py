@@ -182,7 +182,7 @@ def test_upgrade_enables_rls_and_creates_a_policy_per_table_on_supabase(patched_
 # --- the policies must never be wider than the application -------------------
 
 
-def test_org_less_rows_are_not_widened_to_every_authenticated_user():
+def test_org_less_rule_is_not_a_wildcard():
     """`organization_id IS NULL OR ...` would hand every authenticated user
     all org-less rows, which is strictly wider than the app allows."""
     assert "IS NULL OR" not in rls._ORG_RULE
@@ -617,6 +617,8 @@ def test_a_user_cannot_see_another_tenants_mail(tenancy):
     """
     _CURRENT_UID[0] = UID_BOB
     assert _visible_ids(tenancy) == {MAIL_B}
+
+
 
 
 def test_org_less_rows_are_not_widened_to_every_authenticated_user(tenancy):

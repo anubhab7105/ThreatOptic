@@ -78,15 +78,15 @@ describe('server secrets are not exposed to the browser', () => {
     const clientVisible = loadEnv('development', ENV_DIR, 'VITE_');
 
     const serverOnly = Object.keys(everything).filter((k) => !k.startsWith('VITE_'));
-    if (serverOnly.length === 0) {
-      // No root .env on this machine (fresh checkout / CI). The structural
-      // assertion above still guards the config; nothing more to check.
+    if (!Object.prototype.hasOwnProperty.call(everything, 'SECRET_KEY')) {
+      // No SECRET_KEY was loaded from the root .env in this environment.
+      // CI-provided variables (for example GITHUB_STATE) are not evidence
+      // that a local .env file with application secrets is present.
       expect(Object.keys(clientVisible).every((k) => k.startsWith('VITE_'))).toBe(true);
       return;
     }
 
     // The file really does contain server secrets...
-    expect(serverOnly).toContain('SECRET_KEY');
     // ...and none of them are client-visible.
     for (const key of serverOnly) {
       expect(clientVisible).not.toHaveProperty(key);

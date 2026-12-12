@@ -269,9 +269,6 @@ def test_readonly_cannot_reach_mutating_gmail_endpoints():
     that api.py already restricts to READ_WRITE.
     """
     from app.main import app
-    from app.config import get_settings
-
-    settings = get_settings()
     with TestClient(app) as c:
         h, _ = login(role="ReadOnly", email=f"ro-{uuid.uuid4().hex[:8]}@test.local")
 

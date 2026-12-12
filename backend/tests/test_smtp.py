@@ -11,12 +11,12 @@ def test_smtp_ingest_creates_record(monkeypatch):
     from app import models
     from app.database import SessionLocal, init_db
     from app.main import _smtp_consumer
+    from app.modules.ingestion import smtp_server
     from app.modules.ingestion.smtp_server import start_smtp
     from app.config import get_settings
     monkeypatch.setattr(get_settings(), "smtp_require_auth", "0")
 
     init_db()
-    from app.modules.ingestion import smtp_server
     smtp_server._intake_hits.clear()
     marker = f"<smtp-{uuid.uuid4().hex[:8]}@test.local>"
     controller = start_smtp("127.0.0.1", SMTP_TEST_PORT)
@@ -75,7 +75,6 @@ def test_smtp_ingest_creates_record(monkeypatch):
 def test_smtp_refuses_open_relay_and_plaintext_auth(monkeypatch):
     """P0: non-loopback binds fail fast instead of running insecure."""
     from app.config import get_settings
-    from app.modules.ingestion import smtp_server
     from app.modules.ingestion.smtp_server import _is_loopback, start_smtp
 
     assert _is_loopback("127.0.0.1") and _is_loopback("::1") and _is_loopback("localhost")

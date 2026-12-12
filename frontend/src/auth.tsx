@@ -134,7 +134,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       } catch (err: any) {
         if (err?.message?.includes('Failed to fetch')) {
-          throw new Error('Could not connect to Supabase (Failed to fetch). Please check your internet connection or Supabase settings.');
+          throw new Error('Could not connect to Supabase (Failed to fetch). Please check your internet connection or Supabase settings.', { cause: err });
         }
         throw err;
       }

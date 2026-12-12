@@ -91,7 +91,7 @@ def test_readiness_fails_closed_when_the_database_is_down(monkeypatch):
 
 def test_secret_template_has_no_values():
     doc = yaml.safe_load(_load("k8s/secret.yaml.example"))
-    assert doc["metadata"]["name"].startswith("soc-secrets-EXAMPLE")
+    assert doc["metadata"]["name"] == "threatoptic-secrets-EXAMPLE-DO-NOT-APPLY"
     vals = set(doc["stringData"].values())
     assert vals <= {"CHANGEME", ""}, vals
     for key in ("secret-key", "custody-key", "token-encryption-key", "elastic-password"):
@@ -133,7 +133,9 @@ def test_nginx_syntax_and_headers():
     import tempfile
     # Syntax-check a copy with the compose-DNS upstream pointed at loopback
     # (proxy_pass targets can't resolve outside compose; semantics unchanged).
-    conf_text = _load("frontend/nginx.conf").replace("http://backend:8000", "http://127.0.0.1:8000")
+    conf_text = (_load("frontend/nginx.conf")
+                 .replace("http://backend:8000", "http://127.0.0.1:8000")
+                 .replace("listen 80;", "listen 18080;"))
     wrapper = ("pid /tmp/nginx-pytest.pid;\nerror_log /tmp/nginx-pytest-error.log;\n"
                "events {}\nhttp {\n"
                "access_log off;\n"

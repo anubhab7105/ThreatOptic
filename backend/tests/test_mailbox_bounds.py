@@ -63,7 +63,7 @@ def test_fetch_clamps_counts_and_pages(monkeypatch):
     # clamped to server max (not a million), list paging bounded
     assert len(out) == conn_mod.SERVER_MAX_RESULTS, len(out)
     assert len(list_calls) <= conn_mod.MAX_LIST_PAGES, list_calls
-    out2 = asyncio.run(conn_mod.fetch_o365_messages("tok", top=1000000))
+    asyncio.run(conn_mod.fetch_o365_messages("tok", top=1000000))
     assert len(list_calls) <= 2 * conn_mod.MAX_LIST_PAGES
 
 
