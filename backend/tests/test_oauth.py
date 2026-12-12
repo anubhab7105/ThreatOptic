@@ -1,6 +1,4 @@
 """Mailbox OAuth tests (F7): vault, authorize, callback, sync-now, poller."""
-import uuid
-
 from fastapi.testclient import TestClient
 from helpers import login
 
@@ -86,8 +84,9 @@ def test_callback_sync_disconnect(monkeypatch):
     from app.modules.auth.vault import decrypt_secret
     from app import models
     from app.database import SessionLocal
+    import app.modules.ingestion.connectors as conn
 
-    monkeypatch.setattr(conn, "exchange_gmail_code", _fake_g_exchange)
+    monkeypatch.setattr(conn, "exchange_gmail_code", _fake_g_exchange
     monkeypatch.setattr(conn, "get_gmail_profile_email", _fake_g_profile)
     monkeypatch.setattr(conn, "refresh_gmail_token", _fake_g_refresh)
     monkeypatch.setattr(conn, "fetch_gmail_messages", _fake_g_fetch)
@@ -231,7 +230,6 @@ def test_opaque_state_carries_no_secrets(monkeypatch):
     """P0: authorize state is an opaque token — no secrets/PKCE/data inside."""
     from app.main import app
     from app.config import get_settings
-    import app.modules.ingestion.connectors as conn
     from app import models
     from app.database import SessionLocal
 
