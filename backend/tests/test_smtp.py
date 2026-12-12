@@ -75,7 +75,6 @@ def test_smtp_ingest_creates_record(monkeypatch):
 def test_smtp_refuses_open_relay_and_plaintext_auth(monkeypatch):
     """P0: non-loopback binds fail fast instead of running insecure."""
     from app.config import get_settings
-    from app.modules.ingestion import smtp_server
     from app.modules.ingestion.smtp_server import _is_loopback, start_smtp
 
     assert _is_loopback("127.0.0.1") and _is_loopback("::1") and _is_loopback("localhost")
