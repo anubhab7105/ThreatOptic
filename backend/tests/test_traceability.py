@@ -1,6 +1,6 @@
 """Traceability module unit tests (F11): IP extraction, GeoIP, infra flags, WHOIS/DNS."""
 from app.modules.traceability.geoip import geolocate, has_coords, _geolocate_cached, geolocate_country, get_country_centroid
-from app.modules.traceability.ip_extractor import extract_origin_ip, extract_all_ips
+from app.modules.traceability.ip_extractor import extract_origin_ip
 from app.modules.traceability.vpn_tor import flag_infrastructure, is_tor_exit
 from app.modules.traceability.whois_dns import dns_lookup, domain_age_days, whois_lookup
 
