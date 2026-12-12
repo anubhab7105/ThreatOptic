@@ -1,5 +1,5 @@
 # P0: exact pins (tested set, backend/.venv). Regenerate the hash lock with:
-#   backend/.venv/bin/pip-compile --generate-hashes --python-version 311 \
+#   backend/.venv/bin/pip-compile --generate-hashes \
 #     --output-file=backend/requirements.txt backend/requirements.in
 fastapi==0.141.1
 uvicorn[standard]==0.53.0
