@@ -8,7 +8,6 @@ import types
 
 import pytest
 
-from app.modules import model_trust
 from app.modules.model_trust import ModelTrustError, verify_model_artifact
 
 
