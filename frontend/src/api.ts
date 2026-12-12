@@ -81,8 +81,8 @@ async function handle(r: Response) {
   }
   try {
     return await r.json();
-  } catch {
-    throw new ApiError(r.status, 'Invalid JSON response from server');
+  } catch (error) {
+    throw new ApiError(r.status, 'Invalid JSON response from server', { cause: error });
   }
 }
 
