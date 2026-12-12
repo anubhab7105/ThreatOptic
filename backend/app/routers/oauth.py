@@ -28,7 +28,6 @@ from ..database import get_db
 from ..modules.auth.rate_limit import audit, limiter
 from ..modules.auth.vault import decrypt_secret, encrypt_secret
 from ..modules.ingestion import connectors
-from ..services.mailbox_poll import poll_all_mailboxes
 from .deps import READ_WRITE, get_current_user, require_roles
 
 log = logging.getLogger("oauth")
@@ -425,7 +424,6 @@ async def sync_now(
     user: models.User = Depends(require_roles(*READ_WRITE)),
     db: Session = Depends(get_db),
 ):
-    from ..services.mailbox_poll import poll_all_mailboxes
     result = await poll_all_mailboxes(
         max_results=payload.max_results,
         provider=_provider_or_400(payload.provider) if payload.provider else None,
