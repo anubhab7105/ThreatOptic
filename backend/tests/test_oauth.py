@@ -86,7 +86,7 @@ def test_callback_sync_disconnect(monkeypatch):
     from app.database import SessionLocal
     import app.modules.ingestion.connectors as conn
 
-    monkeypatch.setattr(conn, "exchange_gmail_code", _fake_g_exchange
+    monkeypatch.setattr(conn, "exchange_gmail_code", _fake_g_exchange)
     monkeypatch.setattr(conn, "get_gmail_profile_email", _fake_g_profile)
     monkeypatch.setattr(conn, "refresh_gmail_token", _fake_g_refresh)
     monkeypatch.setattr(conn, "fetch_gmail_messages", _fake_g_fetch)
