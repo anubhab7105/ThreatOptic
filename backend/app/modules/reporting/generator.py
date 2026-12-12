@@ -70,16 +70,10 @@ def build_report_pdf(email: dict, analysis: dict, trace: dict, attribution: dict
     # Determine risk level palette
     if fraud_score >= 70 or "high" in threat_class.lower() or "critical" in threat_class.lower():
         risk_color = colors.HexColor("#DC2626")  # Red
-        risk_bg = colors.HexColor("#FEE2E2")
-        risk_label = "HIGH RISK"
     elif fraud_score >= 35 or "medium" in threat_class.lower() or "suspicious" in threat_class.lower():
         risk_color = colors.HexColor("#D97706")  # Amber
-        risk_bg = colors.HexColor("#FEF3C7")
-        risk_label = "SUSPICIOUS"
     else:
         risk_color = colors.HexColor("#16A34A")  # Green
-        risk_bg = colors.HexColor("#DCFCE7")
-        risk_label = "LOW RISK"
 
     buf = io.BytesIO()
     doc = SimpleDocTemplate(
