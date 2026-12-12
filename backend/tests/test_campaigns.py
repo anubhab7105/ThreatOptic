@@ -1,6 +1,4 @@
 """Campaign view tests: shared-IP clusters surface as cards with email lists."""
-import uuid
-
 from fastapi.testclient import TestClient
 from helpers import login
 
