@@ -2,11 +2,10 @@
 import asyncio
 from datetime import datetime, timezone, timedelta
 import pytest
-from fastapi.testclient import TestClient
 
 from app import models
 from app.config import get_settings, DEFAULT_VERCEL_PREVIEW_REGEX
-from helpers import login, make_user
+from helpers import make_user
 
 
 def test_dkim_expiration_check():
