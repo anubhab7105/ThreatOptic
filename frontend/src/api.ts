@@ -151,7 +151,7 @@ async function request(path: string, init: RequestInit, opts: { auth?: boolean }
     // console says only "Failed to fetch", which conflates two causes the
     // user must distinguish, so name the branch they are actually in.
     if (e instanceof TypeError) {
-      throw new ApiError(0, networkFailureMessage(path));
+      throw new ApiError(0, networkFailureMessage(path), { cause: e });
     }
     throw e;
   }
