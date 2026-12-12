@@ -13,7 +13,7 @@ jobs:
       - name: Regenerate Python hash lock using existing locked versions where possible
         run: |
           python -m pip install pip-tools
-          pip-compile --generate-hashes --python-version 311 \
+          pip-compile --generate-hashes \
             --upgrade-package aiohttp \
             --upgrade-package certifi \
             --upgrade-package dnspython \
