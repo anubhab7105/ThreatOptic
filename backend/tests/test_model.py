@@ -1,6 +1,5 @@
 """Model transparency tests: cached metrics file + endpoint."""
 import os
-import uuid
 
 import pytest
 from fastapi.testclient import TestClient
