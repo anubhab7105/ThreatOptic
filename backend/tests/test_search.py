@@ -1,5 +1,4 @@
 """Elastic mirror + search endpoint tests (F10)."""
-import uuid
 
 from fastapi.testclient import TestClient
 from helpers import login
