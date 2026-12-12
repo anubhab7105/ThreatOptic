@@ -184,7 +184,6 @@ def test_retention_rejects_negative_windows():
 
 def test_retention_reports_es_delete_failure():
     """A row deleted from Postgres but still indexed in ES must be surfaced."""
-    import app.modules.privacy.retention as ret
     import app.modules.search.elastic_sync as es
     orig = es.delete_email
     es.delete_email = lambda email_id: {"deleted": False, "error": "es down"}
