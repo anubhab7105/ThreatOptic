@@ -83,7 +83,6 @@ async def _fake_g_fetch(token, query="newer_than:1d", max_results=25):
 def test_callback_sync_disconnect(monkeypatch):
     from app.main import app
     from app.config import get_settings
-    import app.modules.ingestion.connectors as conn
     from app.modules.auth.vault import decrypt_secret
     from app import models
     from app.database import SessionLocal
