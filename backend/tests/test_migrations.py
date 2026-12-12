@@ -621,6 +621,14 @@ def test_a_user_cannot_see_another_tenants_mail(tenancy):
 
 
 
+def test_org_less_rows_are_not_widened_to_every_authenticated_user(tenancy):
+    """`organization_id IS NULL OR ...` would hand the org-less row to every
+    user. The application does not: org-less rows are private scope, so even a
+    user with no organization of their own must not see someone else's."""
+    _CURRENT_UID[0] = UID_LONE
+    assert MAIL_LONE not in _visible_ids(tenancy)
+
+
 def test_an_admin_sees_across_tenants(tenancy):
     """Admin is deliberately cross-tenant, applied the same way in the
     application layer and here. If this ever fails, the two have diverged —
